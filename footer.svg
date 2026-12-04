@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 80" width="900" height="80" role="img" aria-label="Thanks for visiting">
+<rect width="900" height="80" rx="12" fill="#190B12"/>
+<path d="M0 25 Q225 5 450 25 T900 25" fill="none" stroke="#701A3D" stroke-width="3"><animate attributeName="d" dur="6s" repeatCount="indefinite" values="M0 25 Q225 5 450 25 T900 25;M0 25 Q225 45 450 25 T900 25;M0 25 Q225 5 450 25 T900 25"/></path>
+<text x="450" y="62" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#E5B5C7">Thanks for visiting</text>
+</svg>
