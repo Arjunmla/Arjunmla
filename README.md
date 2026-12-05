@@ -25,6 +25,9 @@
 <p align="center">
   <img src="https://raw.githubusercontent.com/Arjunmla/Arjunmla/main/arcade.svg" alt="Game arcade" width="100%" />
 </p>
-📫 Reach me
+<h1 align="center">📫 Reach me</h1>
 
-Email LinkedIn
+<p align="center">
+  <a href="https://www.linkedin.com/in/arjunaji02"><img src="https://raw.githubusercontent.com/Arjunmla/Arjunmla/main/reach-linkedin.svg" alt="LinkedIn" width="49%" /></a>
+  <a href="mailto:arjunajiba@gmail.com"><img src="https://raw.githubusercontent.com/Arjunmla/Arjunmla/main/reach-email.svg" alt="Email" width="49%" /></a>
+</p>
