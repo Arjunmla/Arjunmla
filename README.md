@@ -2,11 +2,11 @@
 <h1>🖥️ whoami</h1>
 <p align="center"> <img src="https://raw.githubusercontent.com/Arjunmla/Arjunmla/main/whoami.svg" alt="whoami" width="100%" /> </p>
 🛠️ Tech Stack
-<h1 align="center">🛠️ Tech Stack</h1>
+<h1>🛠️ Tech Stack</h1>
 <p align="center">
   <img src="https://raw.githubusercontent.com/Arjunmla/Arjunmla/main/techstack.svg" alt="Tech stack" width="100%" />
 </p>
-<h1 align="center">💼 Education & Experience</h1> <p align="center"> <img src="https://raw.githubusercontent.com/Arjunmla/Arjunmla/main/experience.svg" alt="Education and experience" width="100%" /> </p>
+<h1>💼 Education & Experience</h1> <p align="center"> <img src="https://raw.githubusercontent.com/Arjunmla/Arjunmla/main/experience.svg" alt="Education and experience" width="100%" /> </p>
 🎨 Featured Projects
 Project	What it does	Stack
 📝 django-blog-app	Responsive blog app with user login, blog CRUD and image upload	Django Python Bootstrap
