@@ -19,8 +19,7 @@
 </p>
 
 <p align="center">📦 <a href="https://github.com/Arjunmla?tab=repositories">More projects</a></p>
-📊 GitHub Analytics
-<p align="center"> <img height="170" src="https://github-readme-stats.vercel.app/api?username=Arjunmla&show_icons=true&theme=tokyonight&hide_border=true" alt="GitHub stats" /> <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Arjunmla&layout=compact&theme=tokyonight&hide_border=true" alt="Top languages" /> </p> <p align="center"> <img src="https://streak-stats.demolab.com?user=Arjunmla&theme=tokyonight&hide_border=true" alt="GitHub streak" /> </p>
+<h1 align="center">📊 GitHub Analytics</h1> <p align="center"> <img src="https://raw.githubusercontent.com/Arjunmla/Arjunmla/main/analytics.svg" alt="GitHub analytics" width="100%" /> </p>
 🧊 3D Contribution Graph
 <p align="center"> <img src="profile-3d-contrib/profile-night-view.svg" alt="3D contribution graph" /> </p>
 🐍 Contribution Snake
