@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arjun M — Repo Galaxy</title>
+  <meta name="description" content="Arjun M · Full Stack Developer. Projects, languages and GitHub activity.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --line:rgba(139,140,255,.35); --line2:rgba(255,255,255,.1); --muted:#9aa3c7; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Inter',sans-serif; background:#06080c; color:#eef1ff; line-height:1.6; min-height:100vh; }
+    a { color:inherit; text-decoration:none; }
+    .page { width:min(900px, 94%); margin:0 auto; padding:34px 0 60px; }
+    .sheet { background:linear-gradient(180deg,#0b1016,#090c10); border:1px solid var(--line2); border-radius:18px; padding:34px 34px 40px; }
+    @media (max-width:640px) { .sheet { padding:22px 14px 30px; } }
+
+    h1.name { font-family:'Space Grotesk',sans-serif; font-size:clamp(2.2rem,6vw,3.2rem); text-align:center; letter-spacing:-.02em; }
+    .role { text-align:center; color:var(--muted); margin:8px 0 22px; padding-bottom:20px; border-bottom:1px solid var(--line2); }
+    h2.sec { font-family:'Space Grotesk',sans-serif; font-size:1.9rem; margin:42px 0 16px; padding-bottom:10px; border-bottom:1px solid var(--line2); letter-spacing:-.01em; }
+
+    .card { position:relative; border:1px solid var(--line); border-radius:22px; padding:20px; overflow:hidden;
+      background:radial-gradient(600px 260px at 15% 0%, rgba(80,70,200,.28), transparent 70%),
+                 radial-gradient(500px 260px at 90% 100%, rgba(40,160,170,.22), transparent 70%), linear-gradient(180deg,#0b0f1e,#080b16); }
+    .brand { position:absolute; right:14px; bottom:8px; font-size:.62rem; color:#4d557a; font-family:'JetBrains Mono',monospace; }
+
+    .galaxy { height:380px; padding:0; background:#050719; }
+    .galaxy canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+    .g-info { position:absolute; left:24px; top:22px; bottom:22px; z-index:2; display:flex; flex-direction:column; pointer-events:none; }
+    .tiny { font-family:'JetBrains Mono',monospace; font-size:.66rem; letter-spacing:.2em; text-transform:uppercase; color:#8b8cff; }
+    .g-info h3 { font-family:'Space Grotesk',sans-serif; font-size:1.8rem; line-height:1.1; margin:4px 0 4px; }
+    .g-info .sm { font-size:.74rem; color:#8f9bd6; }
+    .arms { margin-top:auto; }
+    .arms .tiny { display:block; margin-bottom:8px; }
+    .arm { display:flex; align-items:center; gap:9px; font-size:.74rem; font-weight:600; margin:5px 0; }
+    .arm i { width:9px; height:9px; border-radius:50%; }
+    .arm span { margin-left:auto; color:#8f9bd6; font-family:'JetBrains Mono'; font-weight:500; padding-left:26px; }
+    @media (max-width:640px) { .galaxy { height:440px; } }
+
+    .stats { text-align:center; color:#d9def5; margin:22px auto 0; max-width:640px; font-size:.97rem; }
+    .stats b { color:#fff; }
+
+    .term-head { display:flex; justify-content:space-between; align-items:center; font-family:'JetBrains Mono',monospace; font-size:.66rem; letter-spacing:.14em; color:#8b8cff; padding-bottom:10px; border-bottom:1px solid var(--line); margin-bottom:16px; text-transform:uppercase; gap:10px; }
+    .term-head em { font-style:normal; color:#6f78a8; letter-spacing:.04em; text-transform:none; margin-left:18px; }
+    .term-head .cnt { color:#6f78a8; }
+    .repos { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    @media (max-width:640px) { .repos { grid-template-columns:1fr; } .term-head em { display:none; } }
+    .repo { position:relative; border:1px solid var(--line); border-radius:14px; background:rgba(10,14,30,.75); transition:transform .25s, border-color .25s, box-shadow .25s; display:block; }
+    .repo:hover { transform:translateY(-4px); border-color:#8b8cff; box-shadow:0 14px 34px rgba(80,70,220,.28); }
+    .repo .top { display:flex; justify-content:space-between; align-items:center; padding:7px 12px; border-bottom:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:.62rem; color:#a8b1e0; }
+    .repo .top span::before { content:'▪ '; color:#6f78a8; }
+    .dot { width:8px; height:8px; border-radius:50%; background:#6f78a8; }
+    .dot.on { background:#34d399; box-shadow:0 0 8px #34d399; }
+    .repo .body { padding:14px 14px 12px; min-height:120px; position:relative; }
+    .repo h4 { font-family:'JetBrains Mono',monospace; font-size:.98rem; font-weight:700; word-break:break-all; padding-right:64px; }
+    .repo h4::after { content:' _'; color:#7a82c9; animation:blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity:0; } }
+    .repo p { font-family:'JetBrains Mono',monospace; font-size:.66rem; color:#a2abd6; margin:6px 0 10px; max-width:68%; }
+    .lang { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.6rem; padding:3px 11px; border-radius:999px; background:rgba(110,110,255,.14); border:1px solid var(--line); color:#c7cdf5; }
+    .view { display:block; margin-top:10px; font-family:'JetBrains Mono',monospace; font-size:.62rem; color:#8f9bd6; }
+    .donut { position:absolute; right:14px; bottom:14px; width:56px; height:56px; border-radius:50%;
+      background:conic-gradient(var(--c) calc(var(--p) * 1%), rgba(255,255,255,.1) 0); display:grid; place-items:center; }
+    .donut::before { content:''; position:absolute; inset:7px; border-radius:50%; background:#0b0f20; }
+    .donut b { position:relative; font-family:'JetBrains Mono',monospace; font-size:.6rem; }
+
+    .stack { border:1px solid var(--line); border-radius:16px; padding:20px 22px 22px; background:rgba(10,14,30,.6); }
+    .stack-head { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px; gap:10px; }
+    .stack-head h3 { font-family:'Space Grotesk',sans-serif; font-size:1.5rem; line-height:1.1; }
+    .stack-head small { color:#8b8cff; font-weight:600; font-size:.74rem; }
+    .stack-head code { font-family:'JetBrains Mono',monospace; font-size:.72rem; color:#8b8cff; }
+    .lrow { display:grid; grid-template-columns:14px 100px 44px 1fr; align-items:center; gap:10px; margin:12px 0; font-size:.8rem; font-weight:600; }
+    .lrow i { width:9px; height:9px; border-radius:50%; }
+    .lrow .pc { font-family:'JetBrains Mono',monospace; }
+    .bar { height:7px; border-radius:7px; background:rgba(255,255,255,.1); overflow:hidden; }
+    .bar span { display:block; height:100%; width:0; border-radius:7px; transition:width 1.3s cubic-bezier(.2,.8,.2,1); }
+    @media (max-width:640px) { .lrow { grid-template-columns:12px 84px 40px 1fr; } }
+
+    .trans { display:flex; justify-content:center; align-items:center; gap:14px; flex-wrap:wrap; padding:26px 14px; border:1px solid var(--line); border-radius:16px; background:rgba(10,14,30,.6); }
+    .pillbtn { display:inline-flex; align-items:center; gap:12px; padding:9px 22px 9px 10px; border-radius:999px; border:2px solid rgba(255,255,255,.55); background:#080b14; transition:all .25s; }
+    .pillbtn:hover { transform:translateY(-3px); box-shadow:0 10px 30px rgba(139,140,255,.35); border-color:#fff; }
+    .pillbtn .ic { width:32px; height:32px; border-radius:50%; background:#2a2f48; display:grid; place-items:center; font-weight:700; font-size:.8rem; }
+    .pillbtn small { display:block; font-family:'JetBrains Mono',monospace; font-size:.55rem; letter-spacing:.14em; text-transform:uppercase; color:#8b8cff; line-height:1.1; }
+    .pillbtn b { font-size:.82rem; line-height:1.2; }
+
+    .foot { text-align:center; margin-top:26px; font-size:.8rem; color:#8f95b5; }
+    .foot a { color:#5aa9ff; }
+    .foot .gh { display:block; font-size:1rem; margin-bottom:22px; }
+
+    /* Tech stack badges */
+    .tstack { text-align:center; padding:4px 4px 16px; }
+    .tgroup { margin:22px 0 4px; }
+    .tgroup h4 { font-size:.92rem; margin-bottom:12px; }
+    .tgroup h4 small { font-size:.64rem; color:#8b8cff; font-weight:500; margin-left:8px; }
+    .badges { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+    .badges span { font-weight:800; font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; padding:8px 14px; border-radius:7px; color:#fff; transition:transform .2s; }
+    .badges span:hover { transform:translateY(-3px); }
+
+    /* Education timeline */
+    .tline { position:relative; border-radius:18px; padding:22px 18px 18px; border:1px solid var(--line);
+      background:radial-gradient(500px 200px at 50% 110%, rgba(110,90,255,.35), transparent 70%), #0a0e1c; }
+    .nodes { position:relative; display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .nodes::after { content:''; position:absolute; left:6%; right:6%; bottom:15px; height:1px; background:var(--line); }
+    .tl-item { position:relative; text-align:center; padding-bottom:50px; }
+    .tl-item::before { content:''; position:absolute; left:50%; bottom:24px; width:1px; height:26px; background:var(--line); }
+    .tl-item::after { content:''; position:absolute; left:50%; bottom:7px; transform:translateX(-50%); width:16px; height:16px; border-radius:50%; border:2px solid #8b8cff; background:#0a0e1c; box-shadow:0 0 12px #8b8cff; z-index:1; }
+    .tl-item.now::after { background:#fff; border-color:#fff; box-shadow:0 0 16px #fff; }
+    .tl-card { border:1px solid var(--line); border-radius:12px; padding:12px 10px; background:rgba(20,24,50,.7); }
+    .tl-card.now { border-color:#c9caff; }
+    .tl-card b { display:block; font-size:.9rem; }
+    .tl-card small { color:#a9b0e6; font-size:.7rem; }
+    @media (max-width:640px) { .nodes { grid-template-columns:1fr; } .nodes::after, .tl-item::before, .tl-item::after { display:none; } .tl-item { padding-bottom:0; } }
+    .exp details { margin:16px 0 0; }
+    .exp summary { cursor:pointer; font-weight:700; list-style:none; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .exp summary::-webkit-details-marker { display:none; }
+    .exp summary::before { content:'▸'; color:#8b8cff; transition:transform .2s; }
+    .exp details[open] summary::before { transform:rotate(90deg); }
+    .exp summary small { color:#8f9bd6; font-weight:400; font-size:.78rem; }
+    .exp .ebody { padding:10px 0 4px 26px; color:#c3c9ee; font-size:.92rem; }
+    .code { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.72rem; background:rgba(255,255,255,.08); padding:3px 9px; border-radius:6px; margin:8px 6px 0 0; }
+    .edu { margin-top:18px; padding-top:16px; border-top:1px solid var(--line2); color:#d9def5; font-size:.92rem; }
+
+    /* Arcade + CodePet */
+    .agrid { display:grid; grid-template-columns:1.45fr 1fr; gap:16px; }
+    @media (max-width:760px) { .agrid { grid-template-columns:1fr; } }
+    .arc { border-color:rgba(255,90,200,.45); background:radial-gradient(500px 240px at 50% 0%, rgba(255,60,180,.2), transparent 70%), #0a0720; }
+    .arc-title { text-align:center; margin-bottom:10px; }
+    .arc-title span { font-family:'Space Grotesk',sans-serif; font-size:1.5rem; font-weight:700; letter-spacing:.06em; color:#ffe14a; text-shadow:0 0 14px rgba(255,200,0,.5); }
+    .arc-title small { display:block; font-size:.6rem; letter-spacing:.2em; color:#ff7ad9; }
+    .gsel { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:12px; }
+    .gsel button { font-family:'JetBrains Mono',monospace; font-size:.7rem; font-weight:700; padding:7px 12px; border-radius:8px; border:1px solid #5b4bd6; background:#120d3a; color:#c9c5ff; cursor:pointer; }
+    .gsel button.on { background:#2a1d7a; border-color:#ff7ad9; color:#fff; box-shadow:0 0 12px rgba(255,122,217,.5); }
+    .screen { border:3px solid #3b2fa8; border-radius:12px; overflow:hidden; box-shadow:0 0 24px rgba(90,70,255,.45); }
+    .screen canvas { display:block; width:100%; height:auto; touch-action:none; background:#070a1c; }
+    .arc-bar { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:12px; font-family:'JetBrains Mono',monospace; font-size:.74rem; flex-wrap:wrap; }
+    .playbtn { padding:9px 18px; border-radius:8px; border:2px solid #ff4d4d; background:#2a0a14; color:#ffd1d1; font-family:'JetBrains Mono',monospace; font-weight:700; cursor:pointer; }
+    .playbtn:hover { background:#4a1020; }
+    .hint { font-size:.7rem; color:#8f9bd6; text-align:center; margin-top:8px; }
+    .pet { border-color:rgba(255,170,60,.4); background:radial-gradient(400px 220px at 50% 0%, rgba(255,170,60,.18), transparent 70%), #0d0b24; }
+    .pet-title { font-family:'Space Grotesk',sans-serif; font-size:1.5rem; font-weight:700; color:#ffb84a; }
+    .pet-title small { display:block; font-family:'Inter',sans-serif; font-size:.7rem; color:#c3c9ee; font-weight:400; }
+    .pet-stage { position:relative; height:150px; margin:12px 0; border-radius:14px; background:linear-gradient(180deg,#1b1a4a,#0f1030); display:grid; place-items:center; border:1px solid var(--line); overflow:hidden; }
+    .petface { font-size:4.6rem; animation:floaty 3s ease-in-out infinite; user-select:none; }
+    @keyframes floaty { 50% { transform:translateY(-8px); } }
+    .petface.bump { animation:bump .5s; }
+    @keyframes bump { 30% { transform:scale(1.25) rotate(-6deg); } 60% { transform:scale(.95) rotate(4deg); } }
+    .bubble { position:absolute; top:10px; right:12px; background:#fff; color:#222; border-radius:12px; padding:4px 10px; font-size:.72rem; font-weight:600; }
+    .pstat { display:grid; grid-template-columns:22px 1fr 46px; align-items:center; gap:8px; font-size:.75rem; margin:7px 0; }
+    .pstat span { color:#c3c9ee; font-family:'JetBrains Mono',monospace; font-size:.66rem; text-align:right; }
+    .pbar { height:8px; border-radius:8px; background:rgba(255,255,255,.1); overflow:hidden; }
+    .pbar b { display:block; height:100%; border-radius:8px; transition:width .4s; }
+    .lv { font-size:.76rem; color:#ffd98a; margin:8px 0 12px; }
+    .pact { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .pact button { padding:9px; border-radius:10px; border:1px solid var(--line); background:#16153d; color:#fff; font-weight:600; font-size:.8rem; cursor:pointer; font-family:'Inter',sans-serif; }
+    .pact button:hover { background:#25236b; }
+
+    /* whoami terminal */
+    .who { position:relative; border-radius:18px; padding:26px 30px 28px; overflow:hidden; font-family:'JetBrains Mono',monospace;
+      background:linear-gradient(135deg,#380505 0%,#8a1111 62%,#2c0505 100%); border:1px solid #7a3a10; }
+    .who .cn { position:absolute; width:20px; height:20px; border:0 solid #f5b700; }
+    .who .c1 { top:12px; left:12px; border-width:2px 0 0 2px; } .who .c2 { top:12px; right:12px; border-width:2px 2px 0 0; }
+    .who .c3 { bottom:12px; left:12px; border-width:0 0 2px 2px; } .who .c4 { bottom:12px; right:12px; border-width:0 2px 2px 0; }
+    .who-h { color:#ffd21a; font-weight:700; font-size:.95rem; margin:6px 0 14px 8px; }
+    .who-l { font-size:.78rem; line-height:2; color:#fff1e0; margin-left:8px; max-width:calc(100% - 150px); word-break:break-word; }
+    .who-l span { color:#ffb454; font-weight:700; }
+    .radar { position:absolute; right:38px; top:50%; transform:translateY(-50%); width:70px; height:70px; border-radius:50%; border:2px solid #d4a017; background:radial-gradient(circle,#5a0e0e 55%,#3a0808 100%); }
+    .radar::before { content:''; position:absolute; inset:-9px; border-radius:50%; border:1px dashed rgba(212,160,23,.5); }
+    .radar i { position:absolute; inset:0; border-radius:50%; background:conic-gradient(from 0deg, rgba(120,230,220,.75), rgba(120,230,220,0) 22%, transparent 22%); animation:spin 3.2s linear infinite; }
+    .radar b { position:absolute; left:50%; top:50%; width:22px; height:22px; margin:-11px 0 0 -11px; border-radius:50%; background:#111; border:2px solid #fff; display:grid; place-items:center; font-size:.5rem; color:#fff; z-index:1; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    @media (max-width:640px) { .radar { display:none; } .who-l { max-width:100%; } }
+
+    /* featured projects table */
+    .ftable-wrap { overflow-x:auto; }
+    .ftable { width:100%; border-collapse:collapse; font-size:.9rem; }
+    .ftable th { text-align:left; font-family:'JetBrains Mono',monospace; font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:#8b8cff; padding:8px 14px; border-bottom:1px solid var(--line); }
+    .ftable td { padding:13px 14px; border-bottom:1px solid var(--line2); vertical-align:middle; }
+    .ftable tr:nth-child(even) td { background:rgba(255,255,255,.03); }
+    .ftable tr:hover td { background:rgba(139,140,255,.1); }
+    .ftable td a { font-weight:700; color:#8fb8ff; text-decoration:underline; text-underline-offset:3px; }
+    .ftable td:nth-child(2) { color:#c9cff0; }
+    .ftag { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.68rem; background:rgba(255,255,255,.09); padding:3px 9px; border-radius:6px; margin:2px 5px 2px 0; }
+    .more-p { margin-top:14px; }
+    .more-p summary { cursor:pointer; font-weight:700; }
+    .more-p p { color:#c3c9ee; font-size:.9rem; padding:8px 0 0 22px; }
+    .more-p a { color:#8fb8ff; text-decoration:underline; }
+
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity .8s, transform .8s; }
+    .reveal.show { opacity:1; transform:none; }
+  </style>
+</head>
+<body>
+<div class="page">
+<div class="sheet">
+
+  <h1 class="name">Arjun M</h1>
+  <p class="role">Full Stack Developer</p>
+
+  <!-- REPO GALAXY -->
+  <div class="card galaxy">
+    <canvas id="galaxy"></canvas>
+    <div class="g-info">
+      <span class="tiny">Repo galaxy</span>
+      <h3 id="gUser">@arjunmla</h3>
+      <span class="sm" id="gSub">0 stars · 6 repositories</span>
+      <span class="sm" style="margin-top:4px;opacity:.75">Each star is a repository.</span>
+      <div class="arms">
+        <span class="tiny">Arms</span>
+        <div id="armList"></div>
+      </div>
+    </div>
+    <span class="brand">repo galaxy · Arjun M</span>
+  </div>
+
+  <p class="stats" id="statsLine"></p>
+
+  <!-- WHOAMI -->
+  <h2 class="sec reveal">🖥️ whoami</h2>
+  <div class="who reveal">
+    <i class="cn c1"></i><i class="cn c2"></i><i class="cn c3"></i><i class="cn c4"></i>
+    <div class="who-h">arjun@portfolio</div>
+    <div class="who-l"><span>name:</span> Arjun M</div>
+    <div class="who-l"><span>role:</span> Full Stack Developer</div>
+    <div class="who-l"><span>based_in:</span> Bangalore, India</div>
+    <div class="who-l"><span>education:</span> B.E. Computer Science, East West College of Engineering (2025), CGPA 8.0</div>
+    <div class="who-l"><span>focus:</span> [Python, Django, React.js, Full Stack Web Apps]</div>
+    <div class="who-l"><span>stack:</span> [Python, Django, JavaScript, React.js, HTML/CSS, Bootstrap, SQL, Git]</div>
+    <div class="who-l"><span>experience:</span> AI/ML internship at Rooman Technologies (2025)</div>
+    <div class="who-l"><span>currently_learning:</span> Full Stack Development at Besant Technologies</div>
+    <div class="who-l"><span>open_to:</span> Full Stack Developer roles (freshers welcome)</div>
+    <div class="who-l"><span>email:</span> arjunajiba@gmail.com</div>
+    <div class="radar"><i></i><b>▲</b></div>
+  </div>
+
+  <!-- FEATURED PROJECTS -->
+  <h2 class="sec reveal">🎨 Featured Projects</h2>
+  <div class="card reveal">
+    <div class="ftable-wrap">
+      <table class="ftable">
+        <thead><tr><th>Project</th><th>What it does</th><th>Stack</th></tr></thead>
+        <tbody>
+          <tr><td>📝 <a href="https://github.com/Arjunmla/django-blog-app" target="_blank">django-blog-app</a></td><td>Responsive blog app with user login, blog CRUD and image upload</td><td><span class="ftag">Django</span><span class="ftag">Python</span><span class="ftag">Bootstrap</span></td></tr>
+          <tr><td>✈️ <a href="https://github.com/Arjunmla/Skypulse-flight-tracker" target="_blank">Skypulse-flight-tracker</a></td><td>Flight tracking web app</td><td><span class="ftag">JavaScript</span><span class="ftag">HTML</span><span class="ftag">CSS</span></td></tr>
+          <tr><td>🎓 <a href="https://github.com/Arjunmla" target="_blank">Student-Registration</a></td><td>Login, register and per-user student CRUD</td><td><span class="ftag">Django</span><span class="ftag">SQLite</span></td></tr>
+          <tr><td>🏦 <a href="https://github.com/Arjunmla" target="_blank">Banking-System</a></td><td>Console banking app with deposit, withdraw, history and input validation</td><td><span class="ftag">Python</span><span class="ftag">OOP</span></td></tr>
+          <tr><td>⚡ <a href="https://github.com/Arjunmla/Fast-Api" target="_blank">Fast-Api</a></td><td>FastAPI practice project</td><td><span class="ftag">Python</span><span class="ftag">FastAPI</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details class="more-p"><summary>📦 More projects</summary><p>See every repository on <a href="https://github.com/Arjunmla" target="_blank">my GitHub profile</a>.</p></details>
+    <span class="brand">repo galaxy · Arjun M</span>
+  </div>
+
+  <!-- BRIGHTEST STARS -->
+  <h2 class="sec reveal">Brightest stars</h2>
+  <div class="card reveal">
+    <div class="term-head"><span>projects.list <em>./projects.sh --all</em></span><span class="cnt" id="projCount">4 projects</span></div>
+    <div class="repos" id="repoGrid"></div>
+    <span class="brand">repo galaxy · Arjun M</span>
+  </div>
+
+  <!-- TECH STACK -->
+  <h2 class="sec reveal">Tech Stack</h2>
+  <div class="card reveal">
+    <div class="tstack">
+      <div class="tgroup"><h4>Frontend</h4>
+        <div class="badges">
+          <span style="background:#e34c26">HTML5</span><span style="background:#1572b6">CSS3</span>
+          <span style="background:#f7df1e;color:#111">JavaScript</span><span style="background:#20232a;color:#61dafb">React</span>
+          <span style="background:#7952b3">Bootstrap</span>
+        </div></div>
+      <div class="tgroup"><h4>Backend</h4>
+        <div class="badges">
+          <span style="background:#3776ab">Python</span><span style="background:#0c4b33">Django</span>
+          <span style="background:#009688">FastAPI</span>
+        </div></div>
+      <div class="tgroup"><h4>Database</h4>
+        <div class="badges">
+          <span style="background:#0f80cc">SQLite</span><span style="background:#f59e0b;color:#111">T-SQL</span>
+        </div></div>
+      <div class="tgroup"><h4>AI / ML <small>· from internship</small></h4>
+        <div class="badges">
+          <span style="background:#3776ab">Python</span><span style="background:#ff6f00">Machine Learning</span>
+        </div></div>
+      <div class="tgroup"><h4>Tools</h4>
+        <div class="badges">
+          <span style="background:#f05032">Git</span><span style="background:#24292f;border:1px solid #444">GitHub</span>
+          <span style="background:#007acc">VS Code</span>
+        </div></div>
+    </div>
+    <span class="brand">repo galaxy · Arjun M</span>
+  </div>
+
+  <!-- EDUCATION & EXPERIENCE -->
+  <h2 class="sec reveal">Education &amp; Experience</h2>
+  <div class="card reveal">
+    <div class="tline">
+      <div class="nodes">
+        <div class="tl-item"><div class="tl-card"><b>2025 · East West College</b><small>B.E. Computer Science</small></div></div>
+        <div class="tl-item"><div class="tl-card"><b>2025 · Rooman Technologies</b><small>AI/ML Intern</small></div></div>
+        <div class="tl-item now"><div class="tl-card now"><b>Now · Besant Technologies</b><small>Full Stack Development</small></div></div>
+      </div>
+    </div>
+
+    <div class="exp">
+      <details open>
+        <summary>🟡 Full Stack Development Course — Besant Technologies <small>Currently · Hebbal, Bangalore</small></summary>
+        <div class="ebody">Learning to build complete web apps with Python, Django and React.js, with hands-on projects.
+          <div><span class="code">Python</span><span class="code">Django</span><span class="code">React</span><span class="code">SQL</span></div></div>
+      </details>
+      <details>
+        <summary>🔵 AI/ML Intern — Rooman Technologies <small>2025 · Bangalore</small></summary>
+        <div class="ebody">Internship focused on artificial intelligence and machine learning using Python.
+          <div><span class="code">Python</span><span class="code">Machine Learning</span></div></div>
+      </details>
+      <details>
+        <summary>🎓 B.E. Computer Science — East West College of Engineering <small>2025 · Bangalore</small></summary>
+        <div class="ebody">Bachelor of Engineering in Computer Science, graduated in 2025 with a CGPA of 8.0.
+          <div><span class="code">CGPA 8.0</span><span class="code">Class of 2025</span></div></div>
+      </details>
+    </div>
+    <div class="edu">🎓 <b>B.E. Computer Science</b> — East West College of Engineering, Bangalore (2025) &nbsp;·&nbsp; <b>CGPA:</b> 8.0</div>
+    <span class="brand">repo galaxy · Arjun M</span>
+  </div>
+
+  <!-- SKILLS (self-assessed) -->
+  <h2 class="sec reveal">Skills</h2>
+  <div class="card reveal">
+    <div class="stack">
+      <div class="stack-head">
+        <div><h3>Core Skills</h3><small>Self-assessed proficiency</small></div>
+        <code>&gt; skills.scan</code>
+      </div>
+      <div class="lrow"><i style="background:#4b8bbe"></i>Python<span class="pc" style="color:#4b8bbe">80%</span><div class="bar"><span data-w="80" style="background:#4b8bbe"></span></div></div>
+      <div class="lrow"><i style="background:#34d399"></i>Django<span class="pc" style="color:#34d399">75%</span><div class="bar"><span data-w="75" style="background:#34d399"></span></div></div>
+      <div class="lrow"><i style="background:#e34c26"></i>HTML / CSS<span class="pc" style="color:#e34c26">80%</span><div class="bar"><span data-w="80" style="background:#e34c26"></span></div></div>
+      <div class="lrow"><i style="background:#8b5cf6"></i>Bootstrap<span class="pc" style="color:#8b5cf6">75%</span><div class="bar"><span data-w="75" style="background:#8b5cf6"></span></div></div>
+      <div class="lrow"><i style="background:#f59e0b"></i>SQL<span class="pc" style="color:#f59e0b">65%</span><div class="bar"><span data-w="65" style="background:#f59e0b"></span></div></div>
+      <div class="lrow"><i style="background:#22d3ee"></i>React.js<span class="pc" style="color:#22d3ee">60%</span><div class="bar"><span data-w="60" style="background:#22d3ee"></span></div></div>
+      <div class="lrow"><i style="background:#f1e05a"></i>Git &amp; GitHub<span class="pc" style="color:#f1e05a">65%</span><div class="bar"><span data-w="65" style="background:#f1e05a"></span></div></div>
+    </div>
+    <span class="brand">repo galaxy · Arjun M</span>
+  </div>
+
+  <!-- ARCADE + CODEPET -->
+  <h2 class="sec reveal">Arcade &amp; CodePet</h2>
+  <div class="agrid reveal">
+    <div class="card arc">
+      <div class="arc-title"><span>GAME ARCADE</span><small>★ PLAY · RELAX · ENJOY ★</small></div>
+      <div class="gsel" id="gsel">
+        <button data-g="snake" class="on">Snake</button>
+        <button data-g="pong">Pong</button>
+        <button data-g="brick">Brick Breaker</button>
+        <button data-g="runner">Code Runner</button>
+      </div>
+      <div class="screen"><canvas id="arc" width="480" height="300"></canvas></div>
+      <div class="arc-bar">
+        <span id="arcScore">Score: 0</span><span id="arcBest">Best: 0</span>
+        <button class="playbtn" id="arcPlay">▶ PLAY NOW</button>
+      </div>
+      <p class="hint" id="arcHint"></p>
+    </div>
+
+    <div class="card pet">
+      <div class="pet-title">CodePet<small>Your coding companion · say hi to Byte</small></div>
+      <div class="pet-stage"><div class="bubble" id="pBubble">Zzz...</div><div class="petface" id="pFace">😺</div></div>
+      <div class="pstat">🍖<i class="pbar"><b id="pFood" style="background:#fb923c"></b></i><span id="pFoodN"></span></div>
+      <div class="pstat">💗<i class="pbar"><b id="pMood" style="background:#f472b6"></b></i><span id="pMoodN"></span></div>
+      <div class="pstat">⚡<i class="pbar"><b id="pEnergy" style="background:#facc15"></b></i><span id="pEnergyN"></span></div>
+      <div class="lv">Lv.<span id="pLv">1</span> · ★ <span id="pXp">0</span> XP</div>
+      <div class="pact">
+        <button data-a="feed">🍖 Feed</button><button data-a="play">🎾 Play</button>
+        <button data-a="train">🎓 Train</button><button data-a="pet">💗 Pet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRANSMISSION -->
+  <h2 class="sec reveal">Transmission</h2>
+  <div class="card reveal">
+    <div class="trans">
+      <a class="pillbtn" href="https://github.com/Arjunmla" target="_blank"><span class="ic">G</span><span><small>GitHub</small><b>@arjunmla</b></span></a>
+      <a class="pillbtn" href="https://www.linkedin.com/in/arjunaji02" target="_blank"><span class="ic">in</span><span><small>LinkedIn</small><b>arjunaji02</b></span></a>
+      <a class="pillbtn" href="mailto:arjunajiba@gmail.com"><span class="ic">@</span><span><small>Email</small><b>arjunajiba@gmail.com</b></span></a>
+    </div>
+    <span class="brand">repo galaxy · Arjun M</span>
+  </div>
+
+  <div class="foot">
+    <a class="gh" href="https://github.com/Arjunmla" target="_blank">GitHub</a>
+    Arjun M · Repo galaxy
+  </div>
+</div>
+</div>
+
+<script>
+  // ================== CONFIG ==================
+  var USER = 'Arjunmla';                 // your GitHub username
+  var GH_URL = 'https://github.com/' + USER;
+
+  var COLORS = { 'JavaScript':'#f1e05a', 'CSS':'#8b5cf6', 'HTML':'#e34c26', 'Python':'#4b8bbe', 'TSQL':'#f59e0b',
+                 'TypeScript':'#3178c6', 'Java':'#b07219', 'C#':'#178600', 'C++':'#f34b7d', 'C':'#aaaaaa',
+                 'PHP':'#4f5d95', 'Shell':'#89e051', 'Jupyter Notebook':'#da5b0b' };
+  function colorOf(l) { return COLORS[l] || '#7dd3fc'; }
+
+  // Shown first and used if GitHub cannot be reached
+  var FALLBACK = {
+    stars: 0, followers: 0, total: 6,
+    note: '<b>6</b> public repositories, <b>0</b> stars, <b>25</b> contributions in the last year, a longest streak of <b>3</b> days and <b>0</b> followers.',
+    langs: [ {n:'JavaScript',p:48}, {n:'CSS',p:28}, {n:'HTML',p:10}, {n:'Python',p:10}, {n:'TSQL',p:4} ],
+    repos: [
+      { name:'Arjunmla', desc:'My GitHub profile repository.', lang:'HTML', pct:100, stars:0, pushed:null, top:'#' },
+      { name:'django-blog-app', desc:'A responsive Django blog application with user authentication and blog CRUD.', lang:'Python', pct:55, stars:0, pushed:null },
+      { name:'Skypulse-flight-tracker', desc:'Flight tracker web app built with JavaScript.', lang:'JavaScript', pct:98, stars:0, pushed:null },
+      { name:'Fast-Api', desc:'', lang:'', pct:0, stars:0, pushed:null }
+    ],
+    all: ['Skypulse-flight-tracker','Fast-Api','django-blog-app','Arjunmla','django-blog']
+  };
+
+  // ================== HELPERS ==================
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+  function ago(d) {
+    var s = (Date.now() - new Date(d).getTime()) / 1000;
+    if (s < 3600) return Math.max(1, Math.floor(s / 60)) + 'm ago';
+    if (s < 86400) return Math.floor(s / 3600) + 'h ago';
+    if (s < 2592000) return Math.floor(s / 86400) + 'd ago';
+    if (s < 31536000) return Math.floor(s / 2592000) + 'mo ago';
+    return Math.floor(s / 31536000) + 'y ago';
+  }
+
+  // ================== GALAXY ==================
+  var cv = document.getElementById('galaxy'), ctx = cv.getContext('2d');
+  var W, H, cx, cy, R, rot = 0, stars = [];
+  var armDefs = [ {c:'#f1e05a',w:48}, {c:'#8b5cf6',w:28}, {c:'#e34c26',w:10}, {c:'#4b8bbe',w:10} ];
+  var galaxyRepos = [];
+
+  function rand() { return Math.random(); }
+  function gauss() { return (rand() + rand() + rand() - 1.5) / 1.5; }
+  function build() {
+    stars = [];
+    var total = armDefs.reduce(function (s, a) { return s + a.w; }, 0);
+    for (var i = 0; i < 1100; i++) {
+      var p = rand() * total, k = 0;
+      while (k < armDefs.length - 1 && p > armDefs[k].w) { p -= armDefs[k].w; k++; }
+      var r = Math.pow(rand(), .75);
+      var a = k * (Math.PI * 2 / armDefs.length) + r * 5.2 + gauss() * .35;
+      stars.push({ r: r, a: a, s: rand() * 1.6 + .3, c: armDefs[k].c, t: rand() * 6.28 });
+    }
+    for (var j = 0; j < 160; j++) stars.push({ r: rand() * 1.4, a: rand() * 6.28, s: rand() * 1.1 + .2, c: '#ffffff', t: rand() * 6.28, bg: true });
+  }
+  function size() {
+    var d = window.devicePixelRatio || 1, b = cv.getBoundingClientRect();
+    W = b.width; H = b.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    var wide = W > 640;
+    cx = wide ? W * .64 : W * .5; cy = wide ? H * .5 : H * .66; R = wide ? Math.min(W * .34, 250) : Math.min(W * .42, 170);
+  }
+  function pos(r, a) { return [cx + Math.cos(a + rot) * r * R * 1.15, cy + Math.sin(a + rot) * r * R * .5]; }
+  function draw(t) {
+    ctx.fillStyle = '#050719'; ctx.fillRect(0, 0, W, H);
+    var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * .9);
+    g.addColorStop(0, 'rgba(150,160,255,.38)'); g.addColorStop(.4, 'rgba(90,80,200,.14)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i], xy = s.bg ? [cx + Math.cos(s.a) * s.r * W * .5, cy + Math.sin(s.a) * s.r * H * .5] : pos(s.r, s.a);
+      ctx.globalAlpha = (s.bg ? .5 : .85) * (.55 + .45 * Math.sin(t * .002 + s.t));
+      ctx.fillStyle = s.c; ctx.beginPath(); ctx.arc(xy[0], xy[1], s.s, 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#fff'; ctx.shadowColor = '#9aa8ff'; ctx.shadowBlur = 18;
+    ctx.beginPath(); ctx.ellipse(cx, cy, 9, 5, 0, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.font = '600 11px Inter, sans-serif'; ctx.textBaseline = 'middle';
+    for (var k = 0; k < galaxyRepos.length; k++) {
+      var p = galaxyRepos[k], q = pos(p.r, p.a);
+      ctx.shadowColor = p.c; ctx.shadowBlur = 12; ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.arc(q[0], q[1], 4, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.fillStyle = '#fff';
+      var label = p.n + '  \u2605 ' + p.s;
+      if (p.side === 'left') { ctx.textAlign = 'right'; ctx.fillText(label, q[0] - 9, q[1]); }
+      else { ctx.textAlign = 'left'; ctx.fillText(label, q[0] + 9, q[1]); }
+    }
+    rot += 0.0006;
+    requestAnimationFrame(draw);
+  }
+
+  // ================== RENDER ==================
+  function render(d) {
+    document.getElementById('gUser').textContent = '@' + USER.toLowerCase();
+    document.getElementById('gSub').textContent = d.stars + ' stars \u00b7 ' + d.total + ' repositories';
+    document.getElementById('statsLine').innerHTML = d.note;
+
+    var top4 = d.langs.slice(0, 4);
+    document.getElementById('armList').innerHTML = top4.map(function (l) {
+      return '<div class="arm"><i style="background:' + colorOf(l.n) + '"></i>' + esc(l.n) + '<span>' + l.p + '%</span></div>';
+    }).join('');
+
+    var shown = d.repos.slice(0, 4);
+    document.getElementById('projCount').textContent = shown.length + ' projects';
+    document.getElementById('repoGrid').innerHTML = shown.map(function (r) {
+      var recent = r.pushed && (Date.now() - new Date(r.pushed).getTime()) < 30 * 86400000;
+      var donut = r.pct ? '<div class="donut" style="--p:' + r.pct + ';--c:' + colorOf(r.lang) + '"><b>' + r.pct + '%</b></div>' : '';
+      var meta = '\u2605 ' + r.stars + (r.pushed ? ' \u00b7 updated ' + ago(r.pushed) : '');
+      return '<a class="repo" href="' + GH_URL + '/' + encodeURIComponent(r.name) + '" target="_blank">' +
+        '<div class="top"><span>' + esc(r.name) + '</span><i class="dot' + (recent || !r.pushed ? ' on' : '') + '"></i></div>' +
+        '<div class="body"><h4>' + esc(r.name) + '</h4>' +
+        '<p>' + esc(r.desc || 'No description provided.') + '</p>' +
+        (r.lang ? '<span class="lang">' + esc(r.lang) + '</span>' : '') +
+        '<span class="view">' + meta + ' &rarr;</span>' + donut + '</div></a>';
+    }).join('');
+
+    document.querySelectorAll('.reveal.show .bar span').forEach(function (b) { b.style.width = b.dataset.w + '%'; });
+
+    armDefs = top4.map(function (l) { return { c: colorOf(l.n), w: l.p }; });
+    galaxyRepos = d.all.slice(0, 6).map(function (n, i) {
+      var match = d.repos.filter(function (r) { return r.name === n; })[0];
+      var c = match && match.lang ? colorOf(match.lang) : ['#f1e05a', '#7dd3fc', '#7ab8ff', '#fb7a4f', '#facc15', '#c4b5fd'][i % 6];
+      return { n: n, s: match ? match.stars : 0, r: .28 + ((i * 37) % 25) / 100, a: .7 + i * 1.15, c: c, side: i % 2 === 0 ? 'left' : 'right' };
+    });
+    build();
+  }
+
+  // ================== LIVE GITHUB DATA ==================
+  function getJSON(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function loadGitHub() {
+    try { var c = sessionStorage.getItem('ghdata'); if (c) { var o = JSON.parse(c); if (Date.now() - o.t < 600000) return Promise.resolve(o.d); } } catch (e) {}
+    return Promise.all([ getJSON('https://api.github.com/users/' + USER), getJSON('https://api.github.com/users/' + USER + '/repos?per_page=100&sort=pushed') ])
+      .then(function (res) {
+        var user = res[0], list = res[1].filter(function (r) { return !r.fork; });
+        return Promise.all(list.map(function (r) { return getJSON(r.languages_url).catch(function () { return {}; }); })).then(function (langData) {
+          var totals = {}, sum = 0;
+          var repos = list.map(function (r, i) {
+            var ld = langData[i] || {}, rs = 0, best = '', bv = 0;
+            Object.keys(ld).forEach(function (k) { rs += ld[k]; totals[k] = (totals[k] || 0) + ld[k]; sum += ld[k]; if (ld[k] > bv) { bv = ld[k]; best = k; } });
+            return { name: r.name, desc: r.description, lang: best || r.language || '', pct: rs ? Math.round(bv / rs * 100) : 0,
+                     stars: r.stargazers_count, pushed: r.pushed_at };
+          });
+          var langs = Object.keys(totals).map(function (k) { return { n: k, p: Math.round(totals[k] / sum * 100) }; })
+            .sort(function (a, b) { return b.p - a.p; }).filter(function (l) { return l.p > 0; });
+          var stars = list.reduce(function (s, r) { return s + r.stargazers_count; }, 0);
+          var d = { stars: stars, followers: user.followers, total: user.public_repos, langs: langs, repos: repos, all: repos.map(function (r) { return r.name; }),
+                    note: '<b>' + user.public_repos + '</b> public repositories, <b>' + stars + '</b> stars and <b>' + user.followers + '</b> followers.' };
+          try { sessionStorage.setItem('ghdata', JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
+          return d;
+        });
+      });
+  }
+
+  // ================== START ==================
+  size(); window.addEventListener('resize', size);
+  render(FALLBACK);
+  requestAnimationFrame(draw);
+  loadGitHub().then(function (d) { if (d.repos.length && d.langs.length) render(d); }).catch(function () { /* keep fallback */ });
+
+  // ================== ARCADE (Snake, Pong, Brick Breaker, Code Runner) ==================
+  (function () {
+    var cv = document.getElementById('arc'), g = cv.getContext('2d'), W = 480, H = 300;
+    var scoreEl = document.getElementById('arcScore'), bestEl = document.getElementById('arcBest');
+    var playBtn = document.getElementById('arcPlay'), hintEl = document.getElementById('arcHint');
+    var cur = 'snake', state = 'idle', score = 0, raf = 0, last = 0, game = null, overMsg = '';
+    var best = { snake: 0, pong: 0, brick: 0, runner: 0 }, keys = {};
+    try { var sv = JSON.parse(localStorage.getItem('arcbest')); if (sv) for (var k in sv) best[k] = sv[k]; } catch (e) {}
+    var hints = {
+      snake: 'Arrow keys / WASD, or swipe on the screen',
+      pong: 'Up / Down keys or drag on the screen. First to 5 wins',
+      brick: 'Left / Right keys or drag. Clear all the bricks',
+      runner: 'Space / Up arrow or tap to jump over the bugs'
+    };
+    var names = { snake: 'SNAKE', pong: 'PONG', brick: 'BRICK BREAKER', runner: 'CODE RUNNER' };
+    function ri(n) { return Math.floor(Math.random() * n); }
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function end(msg) { state = 'over'; overMsg = msg; if (score > best[cur]) { best[cur] = score; try { localStorage.setItem('arcbest', JSON.stringify(best)); } catch (e) {} } ui(); }
+    function ui() { scoreEl.textContent = 'Score: ' + score; bestEl.textContent = 'Best: ' + best[cur]; }
+    function bg() {
+      g.fillStyle = '#070a1c'; g.fillRect(0, 0, W, H);
+      g.strokeStyle = 'rgba(90,100,220,.12)'; g.lineWidth = 1; g.beginPath();
+      for (var x = 0; x <= W; x += 20) { g.moveTo(x, 0); g.lineTo(x, H); }
+      for (var y = 0; y <= H; y += 20) { g.moveTo(0, y); g.lineTo(W, y); }
+      g.stroke();
+    }
+    function banner(t1, t2) {
+      g.fillStyle = 'rgba(5,6,25,.72)'; g.fillRect(0, 0, W, H);
+      g.textAlign = 'center'; g.fillStyle = '#ffe14a'; g.font = '700 26px "JetBrains Mono", monospace'; g.fillText(t1, W / 2, H / 2 - 6);
+      g.fillStyle = '#c9c5ff'; g.font = '600 13px "JetBrains Mono", monospace'; g.fillText(t2, W / 2, H / 2 + 22);
+    }
+
+    // ---- Snake ----
+    function Snake() {
+      var cs = 20, cols = W / cs, rows = H / cs, snake, dir, nd, food, t, sx = 0, sy = 0;
+      function place() { do { food = { x: ri(cols), y: ri(rows) }; } while (snake.some(function (s) { return s.x === food.x && s.y === food.y; })); }
+      function setDir(dx, dy) { if (dx === -dir.x && dy === -dir.y) return; nd = { x: dx, y: dy }; }
+      this.init = function () { snake = [{ x: 5, y: 7 }, { x: 4, y: 7 }, { x: 3, y: 7 }]; dir = { x: 1, y: 0 }; nd = dir; t = 0; score = 0; place(); };
+      this.key = function (k) {
+        if (k === 'ArrowUp' || k === 'w') setDir(0, -1); else if (k === 'ArrowDown' || k === 's') setDir(0, 1);
+        else if (k === 'ArrowLeft' || k === 'a') setDir(-1, 0); else if (k === 'ArrowRight' || k === 'd') setDir(1, 0);
+      };
+      this.pointer = function (x, y, type) {
+        if (type === 'down') { sx = x; sy = y; return; }
+        var dx = x - sx, dy = y - sy;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
+        if (Math.abs(dx) > Math.abs(dy)) setDir(dx > 0 ? 1 : -1, 0); else setDir(0, dy > 0 ? 1 : -1);
+        sx = x; sy = y;
+      };
+      this.update = function (dt) {
+        t += dt; if (t < Math.max(60, 115 - score * 2)) return; t = 0; dir = nd;
+        var h = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+        if (h.x < 0 || h.y < 0 || h.x >= cols || h.y >= rows || snake.some(function (s) { return s.x === h.x && s.y === h.y; })) return end('GAME OVER');
+        snake.unshift(h);
+        if (h.x === food.x && h.y === food.y) { score++; place(); } else snake.pop();
+      };
+      this.draw = function () {
+        bg(); g.shadowColor = '#ff4d6d'; g.shadowBlur = 12; g.fillStyle = '#ff4d6d';
+        g.beginPath(); g.arc(food.x * cs + 10, food.y * cs + 10, 7, 0, 6.283); g.fill(); g.shadowBlur = 0;
+        snake.forEach(function (s, i) { g.fillStyle = i === 0 ? '#7CFFB2' : '#34d399'; g.fillRect(s.x * cs + 1, s.y * cs + 1, cs - 2, cs - 2); });
+      };
+    }
+
+    // ---- Pong ----
+    function Pong() {
+      var py, cy, bx, by, vx, vy, pl, cp;
+      function reset(d) { bx = W / 2; by = H / 2; vx = d * 240; vy = (ri(2) ? 1 : -1) * 120; }
+      this.init = function () { py = cy = H / 2 - 30; pl = cp = 0; score = 0; reset(1); };
+      this.key = function () {};
+      this.pointer = function (x, y) { py = clamp(y - 30, 0, H - 60); };
+      this.update = function (dt) {
+        var s = dt / 1000;
+        if (keys.ArrowUp || keys.w) py -= 300 * s; if (keys.ArrowDown || keys.s) py += 300 * s; py = clamp(py, 0, H - 60);
+        cy += clamp(by - (cy + 30), -190 * s, 190 * s); cy = clamp(cy, 0, H - 60);
+        bx += vx * s; by += vy * s;
+        if (by < 4) { by = 4; vy = -vy; } if (by > H - 4) { by = H - 4; vy = -vy; }
+        if (bx < 30 && vx < 0 && by > py && by < py + 60) { vx = -vx * 1.06; vy += (by - (py + 30)) * 4; bx = 30; }
+        if (bx > W - 30 && vx > 0 && by > cy && by < cy + 60) { vx = -vx * 1.04; vy += (by - (cy + 30)) * 3; bx = W - 30; }
+        vy = clamp(vy, -320, 320);
+        if (bx < 0) { cp++; reset(1); }
+        if (bx > W) { pl++; score = pl; reset(-1); }
+        if (pl >= 5) end('YOU WIN!'); else if (cp >= 5) end('CPU WINS');
+      };
+      this.draw = function () {
+        bg(); g.fillStyle = 'rgba(255,255,255,.25)'; for (var y = 0; y < H; y += 20) g.fillRect(W / 2 - 1, y, 2, 10);
+        g.fillStyle = '#22d3ee'; g.fillRect(16, py, 10, 60); g.fillStyle = '#f472b6'; g.fillRect(W - 26, cy, 10, 60);
+        g.shadowColor = '#fff'; g.shadowBlur = 10; g.fillStyle = '#fff'; g.beginPath(); g.arc(bx, by, 5, 0, 6.283); g.fill(); g.shadowBlur = 0;
+        g.font = '700 20px "JetBrains Mono", monospace'; g.textAlign = 'center'; g.fillStyle = '#22d3ee'; g.fillText(pl, W / 2 - 40, 28); g.fillStyle = '#f472b6'; g.fillText(cp, W / 2 + 40, 28);
+      };
+    }
+
+    // ---- Brick Breaker ----
+    function Brick() {
+      var px, bx, by, vx, vy, bricks, lives, colors = ['#f87171', '#fb923c', '#facc15', '#4ade80', '#38bdf8'];
+      function resetBall() { bx = px + 40; by = H - 34; vx = 170 * (ri(2) ? 1 : -1); vy = -220; }
+      this.init = function () {
+        px = W / 2 - 40; lives = 3; bricks = []; score = 0;
+        for (var r = 0; r < 5; r++) for (var c = 0; c < 10; c++) bricks.push({ x: c * 46 + 10, y: r * 18 + 30, w: 42, h: 14, c: colors[r], on: true });
+        resetBall();
+      };
+      this.key = function () {};
+      this.pointer = function (x) { px = clamp(x - 40, 0, W - 80); };
+      this.update = function (dt) {
+        var s = dt / 1000;
+        if (keys.ArrowLeft || keys.a) px -= 380 * s; if (keys.ArrowRight || keys.d) px += 380 * s; px = clamp(px, 0, W - 80);
+        bx += vx * s; by += vy * s;
+        if (bx < 4) { bx = 4; vx = -vx; } if (bx > W - 4) { bx = W - 4; vx = -vx; } if (by < 4) { by = 4; vy = -vy; }
+        if (vy > 0 && by > H - 20 && by < H - 8 && bx > px && bx < px + 80) { vy = -Math.abs(vy); vx = clamp(vx + (bx - (px + 40)) * 4, -300, 300); }
+        for (var i = 0; i < bricks.length; i++) {
+          var b = bricks[i];
+          if (b.on && bx > b.x && bx < b.x + b.w && by > b.y && by < b.y + b.h) { b.on = false; vy = -vy; score += 10; break; }
+        }
+        if (by > H) { lives--; if (lives <= 0) return end('GAME OVER'); resetBall(); }
+        if (!bricks.some(function (b) { return b.on; })) end('YOU WIN!');
+      };
+      this.draw = function () {
+        bg(); bricks.forEach(function (b) { if (b.on) { g.fillStyle = b.c; g.fillRect(b.x, b.y, b.w, b.h); } });
+        g.fillStyle = '#22d3ee'; g.fillRect(px, H - 14, 80, 8);
+        g.shadowColor = '#fff'; g.shadowBlur = 10; g.fillStyle = '#fff'; g.beginPath(); g.arc(bx, by, 4, 0, 6.283); g.fill(); g.shadowBlur = 0;
+        g.font = '700 12px "JetBrains Mono", monospace'; g.textAlign = 'left'; g.fillStyle = '#ff7ad9'; g.fillText('♥ ' + lives, 10, 16);
+      };
+    }
+
+    // ---- Code Runner ----
+    function Runner() {
+      var y, vy, obs, t, speed, dist, gy = 240;
+      function jump() { if (y >= gy - 28 - 0.5) vy = -540; }
+      this.init = function () { y = gy - 28; vy = 0; obs = []; t = 0.8; speed = 230; dist = 0; score = 0; };
+      this.key = function (k) { if (k === ' ' || k === 'ArrowUp' || k === 'w') jump(); };
+      this.pointer = function (x, yy, type) { if (type === 'down') jump(); };
+      this.update = function (dt) {
+        var s = dt / 1000; vy += 1500 * s; y += vy * s; if (y > gy - 28) { y = gy - 28; vy = 0; }
+        t -= s; if (t <= 0) { obs.push({ x: W + 10, w: 16 + ri(14), h: 20 + ri(22) }); t = (0.75 + Math.random() * 0.9) * (230 / speed) + 0.35; }
+        speed += 6 * s; dist += speed * s; score = Math.floor(dist / 10);
+        for (var i = obs.length - 1; i >= 0; i--) {
+          var o = obs[i]; o.x -= speed * s; if (o.x + o.w < 0) { obs.splice(i, 1); continue; }
+          if (60 + 20 > o.x + 3 && 60 + 4 < o.x + o.w - 3 && y + 28 > gy - o.h + 3) return end('BUG CRASHED YOU');
+        }
+      };
+      this.draw = function () {
+        bg(); g.fillStyle = '#1e2a5a'; g.fillRect(0, gy, W, H - gy); g.fillStyle = '#4b5bd6'; g.fillRect(0, gy, W, 2);
+        g.fillStyle = '#22d3ee'; g.fillRect(60, y, 24, 28); g.fillStyle = '#070a1c'; g.fillRect(74, y + 6, 4, 4);
+        g.fillStyle = '#7CFFB2'; g.fillRect(56, y + 12, 4, 6);
+        obs.forEach(function (o) {
+          g.fillStyle = '#f87171'; g.fillRect(o.x, gy - o.h, o.w, o.h);
+          g.fillStyle = '#fff'; g.fillRect(o.x + 3, gy - o.h + 5, 3, 3); g.fillRect(o.x + o.w - 6, gy - o.h + 5, 3, 3);
+        });
+      };
+    }
+    var makers = { snake: Snake, pong: Pong, brick: Brick, runner: Runner };
+
+    function splash() { bg(); banner(names[cur], 'PRESS  \u25B6 PLAY NOW'); ui(); hintEl.textContent = hints[cur]; }
+    function loop(t) {
+      var dt = Math.min(50, t - last); last = t;
+      if (state === 'play') game.update(dt);
+      game.draw(); ui();
+      if (state === 'over') banner(overMsg, 'Score ' + score + '  \u00B7  press RESTART');
+      if (state === 'play') raf = requestAnimationFrame(loop);
+    }
+    function start() {
+      cancelAnimationFrame(raf); game = new makers[cur](); game.init(); state = 'play'; keys = {};
+      playBtn.textContent = '\u27F3 RESTART'; last = performance.now(); raf = requestAnimationFrame(loop);
+    }
+    playBtn.onclick = start;
+    document.querySelectorAll('#gsel button').forEach(function (b) {
+      b.onclick = function () {
+        document.querySelectorAll('#gsel button').forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on'); cur = b.dataset.g; cancelAnimationFrame(raf); state = 'idle'; score = 0; playBtn.textContent = '\u25B6 PLAY NOW'; splash();
+      };
+    });
+    var blockKeys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '];
+    window.addEventListener('keydown', function (e) {
+      if (state !== 'play') return;
+      var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      if (blockKeys.indexOf(e.key) > -1) e.preventDefault();
+      keys[k] = true; if (game && game.key) game.key(k);
+    });
+    window.addEventListener('keyup', function (e) { keys[e.key.length === 1 ? e.key.toLowerCase() : e.key] = false; });
+    function pt(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; }
+    var down = false;
+    cv.addEventListener('pointerdown', function (e) { if (state !== 'play') return; down = true; var p = pt(e); if (game.pointer) game.pointer(p[0], p[1], 'down'); });
+    cv.addEventListener('pointermove', function (e) { if (state !== 'play' || !(down || cur === 'pong' || cur === 'brick')) return; var p = pt(e); if (game.pointer) game.pointer(p[0], p[1], 'move'); });
+    window.addEventListener('pointerup', function () { down = false; });
+    splash();
+  })();
+
+  // ================== CODEPET ==================
+  (function () {
+    var pet = { food: 80, mood: 80, energy: 80, xp: 0 };
+    try { var s = JSON.parse(localStorage.getItem('codepet')); if (s) for (var k in s) pet[k] = s[k]; } catch (e) {}
+    function cl(v) { return Math.max(0, Math.min(100, Math.round(v))); }
+    var face = document.getElementById('pFace'), bub = document.getElementById('pBubble');
+    function say(t) { bub.textContent = t; }
+    function save() { try { localStorage.setItem('codepet', JSON.stringify(pet)); } catch (e) {} }
+    function setBar(id, v) { document.getElementById(id).style.width = v + '%'; document.getElementById(id + 'N').textContent = v + '/100'; }
+    function paint() {
+      pet.food = cl(pet.food); pet.mood = cl(pet.mood); pet.energy = cl(pet.energy);
+      setBar('pFood', pet.food); setBar('pMood', pet.mood); setBar('pEnergy', pet.energy);
+      document.getElementById('pLv').textContent = 1 + Math.floor(pet.xp / 50);
+      document.getElementById('pXp').textContent = pet.xp;
+      face.textContent = pet.energy < 20 ? '😴' : pet.food < 25 ? '🙀' : pet.mood > 70 ? '😸' : pet.mood < 30 ? '😿' : '😺';
+      save();
+    }
+    function bump() { face.classList.remove('bump'); void face.offsetWidth; face.classList.add('bump'); }
+    var talk = { feed: ['Yum! Thanks!', 'Nom nom nom', 'Tasty bytes!'], play: ['Wheee!', 'Again again!', 'Catch me!'], train: ['Leveling up!', 'Compiling skills...', 'print("Hello!")'], pet: ['Purr purr', 'I like you!', 'More pets please'] };
+    function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+    document.querySelectorAll('.pact button').forEach(function (b) {
+      b.onclick = function () {
+        var a = b.dataset.a;
+        if (a === 'feed') { pet.food += 25; pet.energy += 5; say(pick(talk.feed)); }
+        else if (a === 'play') { if (pet.energy < 10) say('Too sleepy to play...'); else { pet.mood += 20; pet.energy -= 12; pet.xp += 5; say(pick(talk.play)); } }
+        else if (a === 'train') { if (pet.energy < 15) say('Too tired to train...'); else { pet.xp += 15; pet.energy -= 18; pet.mood -= 4; say(pick(talk.train)); } }
+        else { pet.mood += 10; say(pick(talk.pet)); }
+        bump(); paint();
+      };
+    });
+    face.onclick = function () { pet.mood += 3; say(pick(talk.pet)); bump(); paint(); };
+    setInterval(function () { if (document.hidden) return; pet.food -= 2; pet.mood -= 2; pet.energy -= 1; if (pet.food < 25) say('I am hungry...'); else if (pet.energy < 20) say('Zzz...'); paint(); }, 6000);
+    paint();
+  })();
+
+  // ================== REVEAL ==================
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) {
+    if (e.isIntersecting) {
+      e.target.classList.add('show');
+      e.target.querySelectorAll('.bar span').forEach(function (b) { b.style.width = b.dataset.w + '%'; });
+      io.unobserve(e.target);
+    }
+  }); }, { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+</script>
+</body>
+</html>
