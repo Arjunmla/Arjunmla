@@ -7,15 +7,13 @@
   <img src="https://raw.githubusercontent.com/Arjunmla/Arjunmla/main/techstack.svg" alt="Tech stack" width="100%" />
 </p>
 <h1>💼 Education & Experience</h1> <p align="center"> <img src="https://raw.githubusercontent.com/Arjunmla/Arjunmla/main/experience.svg" alt="Education and experience" width="100%" /> </p>
-🎨 Featured Projects
-Project	What it does	Stack
-📝 django-blog-app	Responsive blog app with user login, blog CRUD and image upload	Django Python Bootstrap
-✈️ Skypulse-flight-tracker	Flight tracking web app	JavaScript HTML CSS
-🎓 Student-Registration	Login, register and per-user student CRUD	Django SQLite
-🏦 Banking-System	Console banking app with deposit, withdraw, history and input validation	Python OOP
-⚡ Fast-Api	FastAPI practice project	Python FastAPI
+<h1>⭐ Brightest stars</h1>
 
-📦 More projects
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Arjunmla/Arjunmla/main/projects.svg" alt="Projects" width="100%" />
+</p>
+
+<p align="center">📦 <a href="https://github.com/Arjunmla?tab=repositories">More projects</a></p>
 
 📊 GitHub Analytics
 <p align="center"> <img height="170" src="https://github-readme-stats.vercel.app/api?username=Arjunmla&show_icons=true&theme=tokyonight&hide_border=true" alt="GitHub stats" /> <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Arjunmla&layout=compact&theme=tokyonight&hide_border=true" alt="Top languages" /> </p> <p align="center"> <img src="https://streak-stats.demolab.com?user=Arjunmla&theme=tokyonight&hide_border=true" alt="GitHub streak" /> </p>
