@@ -20,10 +20,11 @@
 
 <p align="center">📦 <a href="https://github.com/Arjunmla?tab=repositories">More projects</a></p>
 <h1 align="center">📊 GitHub Analytics</h1> <p align="center"> <img src="https://raw.githubusercontent.com/Arjunmla/Arjunmla/main/analytics.svg" alt="GitHub analytics" width="100%" /> </p>
-🧊 3D Contribution Graph
-<p align="center"> <img src="profile-3d-contrib/profile-night-view.svg" alt="3D contribution graph" /> </p>
-🐍 Contribution Snake
-<p align="center"> <picture> <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Arjunmla/Arjunmla/output/github-snake-dark.svg" /> <img alt="Contribution snake" src="https://raw.githubusercontent.com/Arjunmla/Arjunmla/output/github-snake.svg" /> </picture> </p>
+<h1 align="center">🎮 Arcade</h1>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Arjunmla/Arjunmla/main/arcade.svg" alt="Game arcade" width="100%" />
+</p>
 📫 Reach me
 
 Email LinkedIn
