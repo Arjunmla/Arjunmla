@@ -3,7 +3,6 @@
 <p align="center"> <img src="https://raw.githubusercontent.com/Arjunmla/Arjunmla/main/whoami.svg" alt="whoami" width="100%" /> </p>
 🛠️ Tech Stack
 <h1 align="center">🛠️ Tech Stack</h1>
-
 <p align="center">
   <img src="https://raw.githubusercontent.com/Arjunmla/Arjunmla/main/techstack.svg" alt="Tech stack" width="100%" />
 </p>
