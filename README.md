@@ -10,11 +10,15 @@
 <h1>⭐ Brightest stars</h1>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Arjunmla/Arjunmla/main/projects.svg" alt="Projects" width="100%" />
+  <a href="https://github.com/Arjunmla/Arjunmla"><img src="https://raw.githubusercontent.com/Arjunmla/Arjunmla/main/project-arjunmla.svg" alt="Arjunmla" width="49%" /></a>
+  <a href="https://github.com/Arjunmla/django-blog-app"><img src="https://raw.githubusercontent.com/Arjunmla/Arjunmla/main/project-django-blog-app.svg" alt="django-blog-app" width="49%" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/Arjunmla/Skypulse-flight-tracker"><img src="https://raw.githubusercontent.com/Arjunmla/Arjunmla/main/project-skypulse-flight-tracker.svg" alt="Skypulse-flight-tracker" width="49%" /></a>
+  <a href="https://github.com/Arjunmla/Fast-Api"><img src="https://raw.githubusercontent.com/Arjunmla/Arjunmla/main/project-fast-api.svg" alt="Fast-Api" width="49%" /></a>
 </p>
 
 <p align="center">📦 <a href="https://github.com/Arjunmla?tab=repositories">More projects</a></p>
-
 📊 GitHub Analytics
 <p align="center"> <img height="170" src="https://github-readme-stats.vercel.app/api?username=Arjunmla&show_icons=true&theme=tokyonight&hide_border=true" alt="GitHub stats" /> <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Arjunmla&layout=compact&theme=tokyonight&hide_border=true" alt="Top languages" /> </p> <p align="center"> <img src="https://streak-stats.demolab.com?user=Arjunmla&theme=tokyonight&hide_border=true" alt="GitHub streak" /> </p>
 🧊 3D Contribution Graph
